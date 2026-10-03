@@ -85,5 +85,32 @@ class ArrayProgram
             }
         }
         Console.WriteLine("The number of even marks is: " + evenCount);
+
+
+        // reverse the array
+        Console.WriteLine("The marks in reverse order are:");
+
+      
+        for (int i = marks.Length - 1; i >= 0; i--)
+        {
+            Console.WriteLine(marks[i]);
+        }
+
+    // merge two arrays
+        int[] marks2 = new int[] { 60, 70, 80, 90, 100 };
+        int[] mergedArray = new int[marks.Length + marks2.Length];
+        for (int i = 0; i < marks.Length; i++)
+        {
+            mergedArray[i] = marks[i];
+        }
+        for (int i = 0; i < marks2.Length; i++)
+        {
+            mergedArray[marks.Length + i] = marks2[i];
+        }
+        Console.WriteLine("The merged array is:");
+        for (int i = 0; i < mergedArray.Length; i++)
+        {
+            Console.WriteLine(mergedArray[i]);
+        }
     }
 }
