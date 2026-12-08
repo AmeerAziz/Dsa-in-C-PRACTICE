@@ -15,26 +15,28 @@ class ArrayProgram
         }
 
         // to find the maximum mark in the array
-        for (int i = 0; i < marks.Length; i++)
+        int maxMark = marks[0];
+        for (int i = 1; i < marks.Length; i++)
         {
-            if (marks[i] >= marks[0])
+            if (marks[i] > maxMark)
             {
-                marks[0] = marks[i];
+                maxMark = marks[i];
             }
         }
 
-        Console.WriteLine("The maximum mark is: " + marks[0]);
+        Console.WriteLine("The maximum mark is: " + maxMark);
 
         // to find the minimum mark in the array
-        for (int i = 0; i < marks.Length; i++)
+        int minMark = marks[0];
+        for (int i = 1; i < marks.Length; i++)
         {
-            if (marks[i] < marks[0])
+            if (marks[i] < minMark)
             {
-                marks[0] = marks[i];
+                minMark = marks[i];
             }
         }
 
-        Console.WriteLine("The minimum mark is: " + marks[0]);
+        Console.WriteLine("The minimum mark is: " + minMark);
 
         // find average of marks in the array
         int sum = 0;
@@ -93,7 +95,7 @@ class ArrayProgram
       
         for (int i = marks.Length - 1; i >= 0; i--)
         {
-            Console.WriteLine(marks[i]);
+            Console.Write(marks[i] + " ");
         }
 
     // merge two arrays
@@ -110,7 +112,21 @@ class ArrayProgram
         Console.WriteLine("The merged array is:");
         for (int i = 0; i < mergedArray.Length; i++)
         {
-            Console.WriteLine(mergedArray[i]);
+            Console.Write(mergedArray[i] + " ");
         }
+      // rotate the array
+        int[] rotatedArray = new int[marks.Length];
+        for (int i = 0; i < marks.Length; i++)
+        {
+            rotatedArray[i] = marks[(i + 2) % marks.Length];
+        }
+        Console.WriteLine("The rotated array is:");
+        for (int i = 0; i < rotatedArray.Length; i++)
+        {
+            Console.Write(rotatedArray[i] + " ");
+        }
+
     }
+
+
 }
